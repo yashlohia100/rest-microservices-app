@@ -38,6 +38,12 @@ kubectl -n auth-app create secret generic auth-secret \
   --from-literal=JWT_SECRET='replace-with-a-strong-secret'
 ```
 
+### Create namespace
+
+```
+kubectl apply -f kubernetes/namespaces.yaml
+```
+
 ### Deploy auth app
 
 ```
