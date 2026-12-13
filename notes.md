@@ -4,6 +4,12 @@
 
 The basic setup is right in all four Dockerfiles: a multi-stage build, npm ci from the lockfile, dev dependencies left out of the final image, and node started directly so shutdown signals reach your handlers. I checked that the Prisma build works: the generated client is compiled into dist/generated/ and the import paths resolve.
 
+## Copy a File from Local to Remote
+
+```
+scp -i ~/Downloads/spicychat-chat-server-dev.pem ./install-docker.sh ec2-user@54.84.215.24:~/copy/
+```
+
 ## Run install docker script
 
 ```

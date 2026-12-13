@@ -1,5 +1,17 @@
 # Notes
 
+## Deploy Otel Collector
+
+```
+kubectl apply -f kubernetes/observability/otel-collector.yaml
+```
+
+```
+kubectl -n observability rollout status deployment/otel-collector
+kubectl -n observability get pods,services
+kubectl -n observability logs -f deployment/otel-collector
+```
+
 ### Configure the Docker Hub imagePullSecret
 
 ```
@@ -25,3 +37,24 @@ done
 kubectl -n auth-app create secret generic auth-secret \
   --from-literal=JWT_SECRET='replace-with-a-strong-secret'
 ```
+
+### Deploy auth app
+
+```
+kubectl apply -f kubernetes/auth-app
+```
+
+```
+kubectl -n auth-app rollout status deployment/auth-app
+kubectl -n auth-app port-forward service/auth-app 11000:11000
+```
+
+### Generate traffic
+
+From another terminal:
+
+```
+curl http://localhost:11000/
+```
+
+The collector log should report received spans.
