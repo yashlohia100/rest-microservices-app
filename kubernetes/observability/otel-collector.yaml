@@ -26,10 +26,10 @@ data:
       batch: {}
 
     exporters:
-      # otlp_grpc/tempo:
-      #   endpoint: tempo:4317
-      #   tls:
-      #     insecure: true
+      otlp_grpc/tempo:
+        endpoint: tempo:4317
+        tls:
+          insecure: true
       debug:
         verbosity: basic
 
@@ -43,7 +43,7 @@ data:
         traces:
           receivers: [otlp]
           processors: [memory_limiter, batch]
-          exporters: [debug]
+          exporters: [debug, otlp_grpc/tempo]
 ---
 apiVersion: apps/v1
 kind: Deployment
