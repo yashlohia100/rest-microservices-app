@@ -10,7 +10,7 @@ spec:
   selector:
     app: mongo
   ports:
-    - port: 27017
-      name: mongo
-    - port: 9216
-      name: metrics
+    - name: mongo
+      port: 27017
+    - name: metrics
+      port: 9216
